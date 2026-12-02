@@ -1,3 +1,5 @@
+package domain;
+
 public class Debts
 {
     private Long id;

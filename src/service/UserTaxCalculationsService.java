@@ -1,8 +1,24 @@
+package service;
+
+import domain.User;
+import repository.UserTaRepositoryImpl;
+import repository.UserTaxesCalculationRepository;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserTaxCalculationsService {
+public class UserTaxCalculationsService{
+
+    private final UserTaxesCalculationRepository userTaxesCalculationRepository;
+
+    public  UserTaxCalculationsService(UserTaxesCalculationRepository userTaxesCalculationRepository) {
+        this.userTaxesCalculationRepository = userTaxesCalculationRepository;
+    }
+
+    public double getUserYearlyIncome(double netYearlyIncome){
+        return this.userTaxesCalculationRepository.calculateCompanyNetYearlyIncome(netYearlyIncome);
+    }
 
     public BigDecimal monthlyIncomeCalculation(User user){
         BigDecimal netYearlyIncome = user.getYearlyIncome();
@@ -27,6 +43,7 @@ public class UserTaxCalculationsService {
         int Array[] = new int[3];
         int [] intArray = new int[3];
         int [] Arrayy = new int[]{1,2,3};
+        //most common mistake, outOfBoundException
     }
 
     public List<Long> getNetMonthlyIncome(User user){
