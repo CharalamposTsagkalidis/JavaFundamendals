@@ -32,6 +32,10 @@ public class User {
         this.taxFree = taxFree;
     }
 
+    public User(String name){
+        this.name = name;
+    }
+
 
     public String getName() {
         return name;
@@ -42,9 +46,21 @@ public class User {
     }
 
 
+    public String newString(){
+        return "test";
+    }
 
+    public Long newLong(){
+        return 0L;
+    }
 
+    public Integer newInteger(){
+        return 1;
+    }
 
+    public User newUser(){
+    return newUser();
+        }
 
     public String getSurname() {
         return surname;
@@ -52,6 +68,8 @@ public class User {
     public void setSurname(String surname) {
         this.surname = surname;
     }
+
+
     public Integer getAfm() {
         return afm;
     }
