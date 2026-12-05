@@ -4,8 +4,10 @@ import domain.User;
 import repository.UserTaRepositoryImpl;
 import repository.UserTaxesCalculationRepository;
 
+import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class UserTaxCalculationsService{
@@ -45,6 +47,16 @@ public class UserTaxCalculationsService{
 
     //TODO public method check if yearlyIncome is up to 60000 or not and adding a redflag
 
+    //TODO private method which is only calculate yearly net salary, with  input monthly net salary
+
+    //TODO add every of 12 salary month in an Array and return these Array, 1000 euro salary
+
+    //TODO add every of 12 salary month in an List and return these List, 1000 euro salary
+
+    //TODO add first 5 salaries into a list(long or Long) and for each object of the list add half of the salary and return the new List. etc salary
+
+
+
 
     //how to initialize arrays
     private void initializeArry(){
@@ -67,7 +79,25 @@ public class UserTaxCalculationsService{
 
         return list;
     }
+//
+//    for (int i = 0; i < salary.size(); i++) {
+//        salary.set(i, salary.get(i) + (monthlyNetSalary / 2));
+//    }
 
+//    public List<Long> addHalfOfTheSalary(User user){
+//        Long monthlyNetSalary = this.monthlyIncomeCalculation(user).longValue();
+//        List<Long> salary = new ArrayList<>();
+//        salary.add(monthlyNetSalary);
+//        salary.add(monthlyNetSalary);
+//        salary.add(monthlyNetSalary);
+//        salary.add(monthlyNetSalary);
+//        salary.add(monthlyNetSalary);
+//        List<Long> addHalfSalary = new ArrayList<>();
+//        for(Long monthlySalary : salary) {
+//            addHalfSalary.add(monthlySalary + (monthlyNetSalary/2));
+//        }
+//        return addHalfSalary;
+//    }
 }
 
 
