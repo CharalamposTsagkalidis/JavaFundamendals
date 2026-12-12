@@ -36,7 +36,6 @@ public class User {
         this.name = name;
     }
 
-
     public String getName() {
         return name;
     }
@@ -99,6 +98,26 @@ public class User {
         if(tax == 0) return;
         yearlyIncome = BigDecimal.valueOf(this.yearlyIncome.doubleValue() * tax);
     }
+
+    public void addCountryExtraTaxes(Integer yearlyIncome){
+        if(yearlyIncome < 10000 ) return;
+        double addCountryExtraTaxes = yearlyIncome * (0.25 + 0.1);
+    }
+    //overloading
+    public Integer subtrackPension(Integer yearlyIncome) {
+        return yearlyIncome - 100;
+    }
+    //overloading
+    public Integer subtrackPension(Integer yearlyIncome, Integer pension){
+        return yearlyIncome - 100;
+    }
+
+    public Integer addRefund(Integer yearlyIncome) {
+        return yearlyIncome + 100;
+    }
+
+
+
     //    @Override
 //    public String toString() {
 //        return "User{" +

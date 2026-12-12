@@ -1,6 +1,8 @@
 package domain;
 
-public class Debts
+import java.math.BigDecimal;
+
+public class Debts extends FreelanceCompany
 {
     private Long id;
     private Long amountOfTrafficTickets;
@@ -8,6 +10,10 @@ public class Debts
     private Long amountPrivateSectorTickets;
 
     public Debts(){}
+
+    public Debts(Long amountPrivateSectorTickets){
+        this.amountOfTrafficTickets = amountPrivateSectorTickets;
+    }
 
     public  Long getId()
     {
@@ -43,6 +49,13 @@ public class Debts
 
     public void setAmountPrivateSectorTickets(Long amountPrivateSectorTickets){
         this.amountPrivateSectorTickets = amountPrivateSectorTickets;
+    }
+
+    @Override
+    public void addCountryExtraTaxes(Integer yearlyIncome) {
+        // Execute FreelanceCompany's implementation
+         super.addCountryExtraTaxes(yearlyIncome);
+         if(yearlyIncome < 50000) yearlyIncome = yearlyIncome + 1200;
     }
 
 }

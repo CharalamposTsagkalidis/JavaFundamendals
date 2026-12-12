@@ -1,13 +1,9 @@
 package service;
 
 import domain.User;
-import repository.UserTaRepositoryImpl;
 import repository.UserTaxesCalculationRepository;
-
-import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class UserTaxCalculationsService{
@@ -36,6 +32,7 @@ public class UserTaxCalculationsService{
     //taxes 25%
 
     //TODO public method that calculates and return bonus + after taxes income
+
     public BigDecimal netMonthlyBonusIncome(User user){
         BigDecimal monthlyIncome = monthlyIncomeCalculation(user);
         BigDecimal bonus = BigDecimal.valueOf(0.25);
@@ -43,7 +40,6 @@ public class UserTaxCalculationsService{
         BigDecimal netMonthlyIncomePlusBonus = netMonthlyIncomeBonusCalculation.add(monthlyIncome);
         return netMonthlyIncomePlusBonus;
     }
-
 
     //TODO public method check if yearlyIncome is up to 60000 or not and adding a redflag
 
