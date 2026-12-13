@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserTaxCalculationsService{
-
+// ILIAS
     private final UserTaxesCalculationRepository userTaxesCalculationRepository;
 
     public  UserTaxCalculationsService(UserTaxesCalculationRepository userTaxesCalculationRepository) {
@@ -46,10 +46,38 @@ public class UserTaxCalculationsService{
     //TODO private method which is only calculate yearly net salary, with  input monthly net salary
 
     //TODO add every of 12 salary month in an Array and return these Array, 1000 euro salary
+// TODO: Store the salary for each of the 12 months
+    public long[] getSalaryArray() {
+        long[] salaries = new long[12];
 
-    //TODO add every of 12 salary month in an List and return these List, 1000 euro salary
+        for (int i = 0; i < salaries.length; i++) {
+            salaries[i] = 1000;
+        }
+
+        return salaries;
+    }
+
+    //TODO add every of 12 salary month in an List and return these List, 1000 euro salary //dilwnw lista.
+
+    public List<Long> getSalaryList(){
+        Long salary = 1000L;
+
+        List<Long> salaryList = new ArrayList<>();
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        salaryList.add(salary);
+        return salaryList;
+    }
 
     //TODO add first 5 salaries into a list(long or Long) and for each object of the list add half of the salary and return the new List. etc salary
+
 
 
 
