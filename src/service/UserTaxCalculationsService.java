@@ -3,8 +3,7 @@ package service;
 import domain.User;
 import repository.UserTaxesCalculationRepository;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class UserTaxCalculationsService{
 
@@ -46,7 +45,10 @@ public class UserTaxCalculationsService{
     //TODO private method which is only calculate yearly net salary, with  input monthly net salary
 
     //TODO add every of 12 salary month in an Array and return these Array, 1000 euro salary
-// TODO: Store the salary for each of the 12 months
+
+    // TODO: Store the salary for each of the 12 months
+    //null
+    //ExceptionOutOfBounds
     public long[] getSalaryArray() {
         long[] salaries = new long[12];
 
@@ -58,7 +60,7 @@ public class UserTaxCalculationsService{
     }
 
     //TODO add every of 12 salary month in an List and return these List, 1000 euro salary //dilwnw lista.
-
+    //for each
     public List<Long> getSalaryList(){
         Long salary = 1000L;
 
@@ -89,6 +91,25 @@ public class UserTaxCalculationsService{
         int [] Arrayy = new int[]{1,2,3};
         //most common mistake, outOfBoundException
     }
+    //sequence and duplicates
+    //not allowed nulls
+    private String[] initializeStringArray(){
+        String[] names = new String[3];
+        names[0] = "Babis";
+        names[1] = "Babis1";
+        names[2] = "Babis2";
+        System.out.println(names[0]);
+        for (int i=0; i<names.length; i++){
+            System.out.println(names[i]);
+        }
+
+        for (String name : names){
+            System.out.println(name);
+        }
+
+        return names;
+    }
+
 
     public List<Long> getNetMonthlyIncome(User user){
         List<Long> list = new ArrayList<>();
@@ -101,7 +122,42 @@ public class UserTaxCalculationsService{
         //does not accept not values, safe threading
         List<Long> immutableList = List.of(1L,2L);
 
+        List<List<Integer>> group = List.of(List.of(1,2),List.of(3),List.of(4,5));
+        //one in many out, [1,2,3,4,5]
+        System.out.println(group.stream().flatMap(List::stream).toList());
+        //[2,1,2]
+        System.out.println(group.stream().map(List::size).toList());
+        //[[1, 2], [3], [4, 5]]
+        group.stream().map(List::stream).toList();
+
         return list;
+    }
+    //no sequence and duplicates
+    public Set<String> testSet(){
+        Set<String> set = new HashSet<>();
+        set.add("Football");
+        set.add("Basketball");
+        set.add("Tennis");
+        set.add("Football");
+        //system out printlnonly basketball, tennis and football.
+        return set;
+
+    }
+
+
+    //Map<Integer,String>
+    public Map<Integer,String> mapTest(){
+        Map<Integer,String> map = new HashMap<>();
+        //no allowed duplicates keys, allowed duplicates values
+        map.put(1,"Football");
+        map.put(2,"Basketball");
+        map.put(3,"Tennis");
+        map.put(4,"Football");
+        for(Map.Entry<Integer,String> entry : map.entrySet()){
+            System.out.println(entry.getValue());
+            System.out.println(entry.getKey());
+        }
+        return map;
     }
 //
 //    for (int i = 0; i < salary.size(); i++) {
